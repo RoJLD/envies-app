@@ -1,0 +1,26 @@
+{
+    "stamp_version":  1,
+    "package":  "@hub/web-kit",
+    "version":  "0.4.0",
+    "kit_version":  "0.13.0",
+    "hash":  "sha256-cad751f1a0ee21a032a71e5be46418ccf33ea0132ee9dd967a49c7daacf6e190",
+    "files":  {
+                  "README.md":  "7937aee8bef0751b91b0d5547a7af6022f3f43ef382b622602641de7d82495d5",
+                  "package.json":  "f5964007d7ba9cc54ed7afbfc87d4eb57cf8233de98947059299a5b7ecd2cb97",
+                  "src/ai/cap.ts":  "f80179e876cf773df9f123be3e38b27fd71c5b743eaf93cde364f31d85dde7b7",
+                  "src/ai/contract.ts":  "8ceacbbde71a1c6ad4dcb21cf87caf0f4b3b7745f081fb671755920aa9d012c2",
+                  "src/ai/handler.ts":  "40099795cb13622bd46e2216af284045f4fe90f4285c21950231cce659bf63b2",
+                  "src/ai/index.ts":  "54399ceb4147cba9d1905d888dead6bef507be89d0579306cf631d87f40ffafb",
+                  "src/ai/node.ts":  "37a4eb3bf8c4a7a14fceb313310678ecc1de93cd82fae553b5604cf67591f0ec",
+                  "src/ai/runner.ts":  "e8cf925ef9dd00446d44dfa81718b11674c03b7a7eea047f2aee46575dd6a734",
+                  "src/client/outbox.js":  "24db5bb58fdd4826b52aa2d7f0845c3bab9c566a3a5403b49d3e431e27aa6202",
+                  "src/dev/node.ts":  "12ffa10890a826c4a7574e31719376522450d0d02f170469f7d1acf7beee01e7",
+                  "src/server/headers.ts":  "eec05289dfc2479cff242a07db0a818ea2da2f43fbb85fc8bc2d1479e3063fa3",
+                  "src/server/node.ts":  "e68a29a435817fdfc92c95b4678ed939015eaff746a7913d0283d85a9fb7767a",
+                  "src/server/worker.ts":  "09508196f03c0ea4a7d2d0c9f82c4a71f1f549d2625cb7f807bff8b0893dc378",
+                  "src/store/db.ts":  "e8669512e8deb52000340fe9c645cf21dfb270373f20f3f5e18551c7abc89a58",
+                  "src/store/sqlite-node.ts":  "9c2772d09bc96f5ed14710c2dfa5cf6fff73004b08acc5e37f3b8edee7c1e80d",
+                  "src/testing.ts":  "d833884029970ca2040209c28bf4d8e7a4f495efdfb607d7f2e2607a54bae66a"
+              },
+    "note":  "Written by hub.ps1 kit-update from hub-apps kit/web (ADR-017). Do not edit this folder: change kit/web in hub-apps, then run kit-update."
+}
