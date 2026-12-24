@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Envies</title>
+<meta name="theme-color" content="#2f5d8a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-screen="home">
+<header class="top">
+  <div class="top-in">
+    <button class="home" id="go-home" type="button" aria-label="Toutes les listes">Envies</button>
+    <span class="sync" id="sync" role="status" aria-live="polite">…</span>
+    <nav class="top-nav">
+      <button class="btn ghost" id="go-agenda" type="button" hidden>Agenda</button>
+      <button class="btn ghost" id="go-rewards" type="button">Récompenses</button>
+      <button class="btn ghost" id="go-account" type="button" hidden>Compte</button>
+    </nav>
+  </div>
+</header>
+<div class="banner" id="banner" role="alert" hidden></div>
+
+<main class="layout" id="app" hidden>
+  <nav class="side" id="side" aria-label="Listes">
+    <div id="year-offer"></div>
+    <div id="groups"></div>
+    <form class="new-list" id="new-list">
+      <h2>Nouvelle liste</h2>
+      <label>Genre <select id="new-list-kind"></select></label>
+      <label>Nom <input id="new-list-name" maxlength="80" required placeholder="Ex. : Supermarché"></label>
+      <button class="btn primary" type="submit">Créer</button>
+    </form>
+  </nav>
+  <section class="view" id="view" aria-live="polite"></section>
+</main>
+
+<section class="signin" id="signin" hidden>
+  <h1>Envies</h1>
+  <p>Tes listes et tes objectifs : courses, envies d'achat, jeux, expériences, voyages.</p>
+  <button class="btn primary" id="signin-passkey" type="button">Se connecter avec une clé d'accès</button>
+  <form id="signup">
+    <h2>Nouveau compte</h2>
+    <label>Ton prénom <input id="signup-name" maxlength="60" required></label>
+    <button class="btn" type="submit">Créer le compte avec une clé d'accès</button>
+  </form>
+  <p class="mute" id="signin-why"></p>
+</section>
+
+<script type="module" src="/app.js"></script>
+<script src="/devkit/devkit.js" data-app="envies" data-version="0.1.0"></script>
+</body>
+</html>

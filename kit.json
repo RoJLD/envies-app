@@ -1,0 +1,27 @@
+{
+  "kit_version": "0.13.0",
+  "app": "envies",
+  "template": "web",
+  "bucket": "data/bucket",
+  "pieces": ["install", "claude", "bucket", "devkit", "runtime", "bus", "web", "launch", "pwa"],
+  "artifact": {
+    "page": "web/index.html",
+    "web": "web",
+    "mounts": { "/kit/": "vendor/hub-web-kit/src/client/", "/devkit/": "devkit/" },
+    "fixture": "data/face/fixture.json",
+    "search": "Envies en face artefact : les listes et les objectifs (courses, envies d'achat, jeux, expériences, voyages, objectifs) sur des données d'exemple, en lecture seule. Une copie de revue de la page de l'app, reconstruite depuis son dépôt.",
+    "record": {
+      "source": "sandbox",
+      "env": { "ENVIES_DB": "{tmp}/face.db", "ENVIES_AUTH": "local" },
+      "seed": [{ "post": "/api/events", "file": "fixtures/face-seed.json" }],
+      "paths": [
+        "/auth/me",
+        "/api/lists",
+        { "each": "/api/lists", "key": "id", "path": "/api/lists/{id}/entries" },
+        "/api/rewards",
+        "/api/agenda/externes",
+        "/api/hub/dev"
+      ]
+    }
+  }
+}

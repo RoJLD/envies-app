@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2f5d8a"/>
+  <circle cx="176" cy="136" r="15" fill="#ffffff"/>
+  <circle cx="216" cy="136" r="15" fill="#ffffff"/>
+  <circle cx="256" cy="136" r="15" fill="#ffffff"/>
+  <circle cx="296" cy="136" r="15" fill="#ffffff"/>
+  <circle cx="336" cy="136" r="15" fill="#ffffff"/>
+  <circle cx="176" cy="176" r="15" fill="#ffffff"/>
+  <circle cx="176" cy="216" r="15" fill="#ffffff"/>
+  <circle cx="176" cy="256" r="15" fill="#ffffff"/>
+  <circle cx="216" cy="256" r="15" fill="#ffffff"/>
+  <circle cx="256" cy="256" r="15" fill="#ffffff"/>
+  <circle cx="296" cy="256" r="15" fill="#ffffff"/>
+  <circle cx="176" cy="296" r="15" fill="#ffffff"/>
+  <circle cx="176" cy="336" r="15" fill="#ffffff"/>
+  <circle cx="176" cy="376" r="15" fill="#ffffff"/>
+  <circle cx="216" cy="376" r="15" fill="#ffffff"/>
+  <circle cx="256" cy="376" r="15" fill="#ffffff"/>
+  <circle cx="296" cy="376" r="15" fill="#ffffff"/>
+  <circle cx="336" cy="376" r="15" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "events": [
+    { "id": "seed-l-courses", "type": "list.create", "list": { "id": "list-courses", "kind": "courses", "name": "Supermarché" } },
+    { "id": "seed-l-achats", "type": "list.create", "list": { "id": "list-achats", "kind": "achats", "name": "Envies d'achat" } },
+    { "id": "seed-l-jeux", "type": "list.create", "list": { "id": "list-jeux", "kind": "jeux", "name": "Jeux" } },
+    { "id": "seed-l-experiences", "type": "list.create", "list": { "id": "list-experiences", "kind": "experiences", "name": "Expériences" } },
+    { "id": "seed-l-voyages", "type": "list.create", "list": { "id": "list-voyages", "kind": "voyages", "name": "Voyages" } },
+    { "id": "seed-l-objectifs", "type": "list.create", "list": { "id": "list-objectifs", "kind": "objectifs", "name": "Objectifs 2027" } },
+    { "id": "seed-l-routines", "type": "list.create", "list": { "id": "list-routines", "kind": "routines", "name": "Routines" } },
+
+    { "id": "seed-e-farine", "type": "entry.create", "listId": "list-courses", "entry": { "id": "entry-farine", "titre": "Farine", "fields": { "quantite": "2 kg", "rayon": "Épicerie" } } },
+    { "id": "seed-e-lait", "type": "entry.create", "listId": "list-courses", "entry": { "id": "entry-lait", "titre": "Lait", "tags": ["frais"], "fields": { "quantite": "1 L", "rayon": "Frais", "recurrent": true, "coche": true } } },
+    { "id": "seed-e-tomates", "type": "entry.create", "listId": "list-courses", "entry": { "id": "entry-tomates", "titre": "Tomates", "fields": { "quantite": "6", "rayon": "Fruits et légumes", "magasin": "Marché" } } },
+    { "id": "seed-e-cafe", "type": "entry.create", "listId": "list-courses", "entry": { "id": "entry-cafe", "titre": "Café en grains", "priorite": "haute", "fields": { "rayon": "Épicerie", "recurrent": true } } },
+
+    { "id": "seed-e-casque", "type": "entry.create", "listId": "list-achats", "entry": { "id": "entry-casque", "titre": "Casque audio sans fil", "note": "Réduction de bruit, pour le train.", "priorite": "haute", "recompense": true, "duree": 30, "fields": { "prix": 120, "pourQuand": "printemps" } } },
+    { "id": "seed-e-plante", "type": "entry.create", "listId": "list-achats", "entry": { "id": "entry-plante", "titre": "Une plante grimpante pour le salon", "recompense": true, "duree": 20, "fields": { "prix": 25 } } },
+    { "id": "seed-e-lampe", "type": "entry.create", "listId": "list-achats", "entry": { "id": "entry-lampe", "titre": "Lampe de bureau", "priorite": "basse", "fields": { "prix": 45 } } },
+
+    { "id": "seed-e-enigmes", "type": "entry.create", "listId": "list-jeux", "entry": { "id": "entry-enigmes", "titre": "Un jeu d'énigmes en coopération", "recompense": true, "duree": 60, "fields": { "plateforme": "PC", "statut": "a-jouer", "dureeEstimee": 12 } } },
+    { "id": "seed-e-course", "type": "entry.create", "listId": "list-jeux", "entry": { "id": "entry-course", "titre": "Un jeu de course rétro", "fields": { "plateforme": "Console", "statut": "en-cours", "dureeEstimee": 20 } } },
+
+    { "id": "seed-e-poterie", "type": "entry.create", "listId": "list-experiences", "entry": { "id": "entry-poterie", "titre": "Cours de poterie", "recompense": true, "duree": 120, "fields": { "ou": "L'atelier du quartier", "avecQui": "Seul", "saison": "Hiver" } } },
+    { "id": "seed-e-concert", "type": "entry.create", "listId": "list-experiences", "entry": { "id": "entry-concert", "titre": "Un concert en plein air", "fields": { "saison": "Été" } } },
+
+    { "id": "seed-e-montagne", "type": "entry.create", "listId": "list-voyages", "entry": { "id": "entry-montagne", "titre": "Week-end en montagne", "fields": { "destination": "Les Alpes", "periode": "Printemps", "idees": [{ "texte": "Refuge avec vue", "fait": true }, "Lac d'altitude", "Fromagerie"] } } },
+
+    { "id": "seed-e-livres", "type": "entry.create", "listId": "list-objectifs", "entry": { "id": "entry-livres", "titre": "Lire 12 livres", "fields": { "cible": 12, "actuel": 5, "unite": "livres", "echeance": "2027-12-31", "recompenseId": "entry-casque" } } },
+    { "id": "seed-e-guitare", "type": "entry.create", "listId": "list-objectifs", "entry": { "id": "entry-guitare", "titre": "Apprendre la guitare", "fields": { "etapes": [{ "texte": "Les accords de base", "fait": true }, { "texte": "Un premier morceau", "fait": false, "date": "2027-01-15" }, { "texte": "Jouer avec quelqu'un", "date": "2027-03-31" }] } } },
+
+    { "id": "seed-e-marche", "type": "entry.create", "listId": "list-routines", "entry": { "id": "entry-marche", "titre": "Marcher 30 minutes", "fields": { "rythme": "quotidien", "checkins": ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-05", "2026-12-06", "2026-12-07"], "recompenseId": "entry-poterie", "palier": 30 } } },
+    { "id": "seed-e-sport", "type": "entry.create", "listId": "list-routines", "entry": { "id": "entry-sport", "titre": "Une séance de sport", "fields": { "rythme": "hebdo", "fois": 3, "checkins": ["2026-11-23", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04", "2026-12-07"] } } },
+    { "id": "seed-e-solfege", "type": "entry.create", "listId": "list-routines", "entry": { "id": "entry-solfege", "titre": "Un quart d'heure de solfège", "fields": { "rythme": "jours", "jours": [2, 4, 6], "checkins": ["2026-12-03", "2026-12-05"] } } }
+  ]
+}
