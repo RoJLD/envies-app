@@ -1,6 +1,6 @@
 // Envies's server bundle: esbuild bundles the Node entry (src/node/server.ts, its routes and the kit's server code)
 // into dist/server.js, so the hub's launch starts plain JavaScript (node dist/server.js) with no TypeScript loader to
-// boot (hub-apps ADR-029). `pnpm build` runs it, install.ps1 too, and the hub's launch again when a source is newer
+// boot (ADR-029). `pnpm build` runs it, install.ps1 too, and the hub's launch again when a source is newer
 // than the bundle (the manifest's launcher.build). `pnpm start` keeps running the sources through tsx.
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

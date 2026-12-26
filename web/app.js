@@ -1,5 +1,5 @@
 // Envies' page (SPEC §2, §3): the lists by kind, a list's entries with the quick add, the check, the editor and the
-// reorder, the reward pool. Every write is an outbox event (the kit's /kit/outbox.js, hub-apps ADR-028): applied to
+// reorder, the reward pool. Every write is an outbox event (the kit's /kit/outbox.js, ADR-028): applied to
 // the page's state at once (web/logic.js applyLocal), queued in IndexedDB, sent to POST /api/events now or once the
 // network is back. The DOM is built from nodes, never from HTML strings: a title is text, whatever it holds.
 import { createOutbox, indexedDbStore, jsonSender, memoryStore } from '/kit/outbox.js';
@@ -889,5 +889,5 @@ addEventListener('offline', () => { ui.online = false; refreshPending(); });
 
 start();
 
-// The browser installs the app and opens it offline (hub-apps ADR-028); a refusal (a browser without it) changes nothing.
+// The browser installs the app and opens it offline (ADR-028); a refusal (a browser without it) changes nothing.
 if ('serviceWorker' in navigator) navigator.serviceWorker.register("/sw.js").catch(() => undefined);

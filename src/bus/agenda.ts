@@ -1,5 +1,5 @@
 // The calendar's external events (SPEC §4.1, wi-envies-calendar): dated events other apps publish on the hub's bus for
-// Envies' agenda, Radar's coming episodes and chapters first (radar wi-radar-calendar-events, not built yet). Each
+// Envies' agenda, Radar's coming episodes and chapters first (radar not built yet). Each
 // source publishes one retained state, hub/<app>/etat/agenda, version 1:
 //   data { items: [{ id, date (YYYY-MM-DD), heure? (HH:MM), titre, genre?, detail?, lien? }], updatedAt }
 // Envies keeps the last one of each source in memory (retained: the broker hands it again on each connection) and

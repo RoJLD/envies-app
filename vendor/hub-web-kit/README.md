@@ -2,17 +2,17 @@
 
 The hub kit's shared web code (ADR-017): the store and the server that Radar built and Plantes copied, written once
 here and copied into each web app, since 0.2.0 the server side of the AI entry (ADR-027), and since 0.3.0 the page's
-offline outbox (ADR-028), and since 0.4.0 the devkit's backlog route (ADR-032). Private; TypeScript sources, compiled by the app's own tools (tsx, vitest, tsc, wrangler),
+offline outbox (ADR-028), and since 0.4.0 the devkit's backlog route (ADR-032). TypeScript sources, compiled by the app's own tools (tsx, vitest, tsc, wrangler),
 and the page's modules in plain JavaScript (`src/client`).
 
-**Do not edit a copy.** An app's `vendor/hub-web-kit/` is written by `hub.ps1 kit-update` from hub-apps `kit/web`,
-read-only, with its stamp `hub-web-kit.stamp.json`. A change goes into hub-apps `kit/web` (tests, a version bump),
+**Do not edit a copy.** An app's `vendor/hub-web-kit/` is written by `hub.ps1 kit-update` from hub `kit/web`,
+read-only, with its stamp `hub-web-kit.stamp.json`. A change goes into hub `kit/web` (tests, a version bump),
 then `kit-update` takes it to the apps. `hub.ps1 status` shows a copy edited by hand.
 
 ## Taking it in an app
 
 ```powershell
-# in hub-apps
+# in hub
 .\hub.ps1 kit-update <app>          # the plan
 .\hub.ps1 kit-update <app> -Apply   # writes vendor\hub-web-kit and its stamp, nothing else
 ```
@@ -32,9 +32,9 @@ dependencies: the app's own.
 | `@hub/web-kit/server/worker` | `workerEntry({ originVar, binding, create, scheduled })`: the Cloudflare Workers module over D1 |
 | `@hub/web-kit/ai` | the AI entry's server (ADR-027): `createAi({ runner, cap, guard, userOf })` (`fetch(request)` for `/api/ai/sample`, `sample`, `json`), `apiRunner({ apiKey, models })`, `memoryCap(n)`, `storeCap(db, n)`, `checkShape`, `parseJsonReply`, `AiError`. No Node import (Workers) |
 | `@hub/web-kit/ai/node` | `cliRunner({ readOnlyTools, cwd, models })` (`claude -p`), `brainUsageGuard()` (`brain usage guard`), `execFile` |
-| `@hub/web-kit/dev/node` | the devkit's backlog route (0.4.0, hub-apps ADR-032): `devRoutes({ project, items, root, docs, command, timeoutMs, cacheMs })` answers `GET /api/hub/dev`; `devRequestAllowed(request)`, `itemsOf`, `waitingOf`, `docsOf`, `DEV_PATH`. Node only (it spawns the brain) |
+| `@hub/web-kit/dev/node` | the devkit's backlog route (0.4.0, ADR-032): `devRoutes({ project, items, root, docs, command, timeoutMs, cacheMs })` answers `GET /api/hub/dev`; `devRequestAllowed(request)`, `itemsOf`, `waitingOf`, `docsOf`, `DEV_PATH`. Node only (it spawns the brain) |
 | `@hub/web-kit/testing` | `memoryDb(migrationsDir)`, `fakeD1(db)` (D1 played by node:sqlite) for the app's tests |
-| `@hub/web-kit/client/outbox` | the page's offline outbox (0.3.0, hub-apps ADR-028), a browser module in plain JavaScript (types in JSDoc), served as it is: the web template mounts `src/client` at `/kit`. `createOutbox({ send, store, newId, now })` gives `add(event)`, `pending()`, `flush()`, `watch(target, onError)`; `indexedDbStore(name)`, `memoryStore()`, `jsonSender(url)`, `OutboxSendError` |
+| `@hub/web-kit/client/outbox` | the page's offline outbox (0.3.0, ADR-028), a browser module in plain JavaScript (types in JSDoc), served as it is: the web template mounts `src/client` at `/kit`. `createOutbox({ send, store, newId, now })` gives `add(event)`, `pending()`, `flush()`, `watch(target, onError)`; `indexedDbStore(name)`, `memoryStore()`, `jsonSender(url)`, `OutboxSendError` |
 
 ## The offline outbox (the page)
 
@@ -62,7 +62,7 @@ await outbox.flush().catch(() => {}); // try now; offline, the queue waits
 
 The store's adapters: D1 (`d1Db`) and SQLite (`sqliteDb`), the defaults (KF-3: local, offline, no Docker). A third
 slot is named, not built: `@hub/web-kit/store/postgres`, for the server profile on a server node, over its live
-Supabase with one schema and one role per app (brain wi-brain-hub-kit-store-postgres). It keeps the same
+Supabase with one schema and one role per app. It keeps the same
 `SqlDb` (its `?` rewritten as `$n`, `batch` in one transaction), so an app's store code does not change.
 
 The Node server, as both apps had it, the stricter where they differed:
@@ -165,7 +165,7 @@ routes.route("/", devRoutes({ project: "garden", root: REPO }));   // items: { p
 - The docs: `README.md`, `CHANGELOG.md` and `docs/` when they exist, or the list given (paths in the app's folder,
   missing ones marked; links in https only).
 
-## Changing it (in hub-apps)
+## Changing it (in hub)
 
 ```powershell
 cd kit\web

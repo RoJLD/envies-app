@@ -1,6 +1,6 @@
 // Envies' user API (SPEC §3), Hono, on any host (the Node server here, a Workers entry later). Who the caller is comes
 // from `auth` (the local user on the PC; passkey sessions, src/node/server.ts). The hub's health check reads
-// GET /api/health (the manifest's server.health, hub-apps ADR-022).
+// GET /api/health (the manifest's server.health, ADR-022).
 import { Hono, type Context } from "hono";
 import type { ExternalSource } from "./bus/agenda.ts";
 import { applyEvents, parseBatch } from "./core/events.ts";

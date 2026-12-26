@@ -1,4 +1,4 @@
-// Envies's service worker, from the hub's app kit (PWA piece, hub-apps ADR-028): the app shell from its cache, so the
+// Envies's service worker, from the hub's app kit (PWA piece, ADR-028): the app shell from its cache, so the
 // installed app opens offline; the API (/api/, /auth/) is never cached here: what the page writes offline goes to the
 // kit's outbox (/kit/outbox.js), replayed once the network is back. The kit's server serves this file no-cache, so a
 // new shell reaches the installed app. Raise VERSION with any change of SHELL; add the page's own files to SHELL.

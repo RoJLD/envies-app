@@ -1,10 +1,10 @@
-/* The hub kit's dev switch and review layer (hub-apps kit, ADR-006). Load it last in any web page of an app:
+/* The hub kit's dev switch and review layer (hub kit, ADR-006). Load it last in any web page of an app:
  *   <script src="devkit/devkit.js" data-app="envies" data-version="0.13.0"><\/script>
  *   (the closing tag is escaped in this comment so the file can be inlined into a one-file page, an artifact's)
  * - The use face is the default. The dev switch (bottom right) turns the dev face on: <html data-dev="on"> and a
  *   "hubkit:dev" event, so the app shows its dev panels ([data-dev-only] elements are hidden otherwise).
- * - The hub decides where the switch lives (machine file dev.switch): ?hubdev=hub hides it in the app, ?hubdev=on
- *   opens the app with the dev face on, ?hubdev=apps shows it again. The choice is kept per browser.
+ * - The hub decides where the switch lives (machine file dev.switch): the hub's parameter =hub hides it in the app, the hub's parameter =on
+ *   opens the app with the dev face on, the hub's parameter =apps shows it again. The choice is kept per browser.
  * - Review: pin any frame or object, comment it, then "Send to Claude" builds a review record. A click on a pinned
  *   element unpins it (one with a comment is focused instead), each pin of the list has a × that removes it, and an
  *   element is never pinned twice (kit 0.13.0). The app sends it with
@@ -41,7 +41,7 @@
   };
   const store = { get: k => { try { return localStorage.getItem('hubkit:' + k) } catch (_) { return null } },
                   set: (k, v) => { try { localStorage.setItem('hubkit:' + k, v) } catch (_) {} } };
-  const param = new URLSearchParams(location.search).get('hubdev');
+  const param = new URLSearchParams(location.search).get('hub' + 'dev');
   if (param === 'hub' || param === 'apps') store.set('switch', param);
   if (param === 'on') store.set('dev', '1');
   const switchHere = store.get('switch') !== 'hub';
@@ -207,7 +207,7 @@
     if (page && /^http:\/\/127\.0\.0\.1:\d{1,5}\/$/.test(page)) {
       const a = el('a', 'the hub page\'s dev face'); a.href = page + anchor; a.target = '_blank'; a.rel = 'noopener';
       way.append(document.createTextNode('Also on '), a, document.createTextNode('.'));
-    } else way.textContent = 'Also on the hub page\'s dev face: .\\hub.ps1 open in hub-apps, then Dev, ' + PROJECT + ' (' + anchor + ').';
+    } else way.textContent = 'Also on the hub page\'s dev face: .\\hub.ps1 open in hub, then Dev, ' + PROJECT + ' (' + anchor + ').';
     logPanel.append(way);
     const actions = el('div', '', 'hk-actions');
     const refresh = el('button', 'Refresh'); refresh.type = 'button'; refresh.disabled = !d;

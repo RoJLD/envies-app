@@ -1,4 +1,4 @@
-// The kit's PWA piece (hub-apps ADR-028): the manifest the browser installs, the service worker the page registers,
+// The kit's PWA piece (ADR-028): the manifest the browser installs, the service worker the page registers,
 // and the icons tools/make-icons.mjs draws from the manifest.
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
