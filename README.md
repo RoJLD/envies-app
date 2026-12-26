@@ -2,6 +2,8 @@
 
 Lists and goals in one app: shopping, wishes, games, experiences and trips, and goals with their progress. An installable web app, in French.
 
+For anyone who loses track of what they want, and would rather choose their own rewards.
+
 ## Run it
 
 Node.js 24 or later, and [pnpm](https://pnpm.io).
