@@ -1,5 +1,5 @@
 // Envies on this PC: the kit's Node server (@hub/web-kit, ADR-017) on 127.0.0.1, its routes over a local SQLite store,
-// then web/, the devkit and the kit's page modules under /kit (the offline outbox, hub-apps ADR-028). The hub starts
+// then web/, the devkit and the kit's page modules under /kit (the offline outbox, ADR-028). The hub starts
 // its bundle (`pnpm build` writes dist/server.js; `hub.ps1 launch envies`, its manifest's launcher) with --port;
 // `pnpm start` runs these sources alone, through tsx.
 //
@@ -44,7 +44,7 @@ const db = sqliteDb(sqlite);
 const store = new Store(db);
 if (auth.mode === "local") await store.ensureUser(auth.userId, auth.displayName ?? "Local");
 
-// The devkit's Backlog panel (hub-apps ADR-032) first: GET /api/hub/dev, the brain's reads for this app's project, on
+// The devkit's Backlog panel (ADR-032) first: GET /api/hub/dev, the brain's reads for this app's project, on
 // 127.0.0.1 only, never a write (its project is the manifest's dev.project); then the app's API.
 const routes = new Hono();
 routes.route("/", devRoutes({ project: "envies", root: REPO }));

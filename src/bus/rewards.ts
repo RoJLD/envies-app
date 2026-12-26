@@ -1,4 +1,4 @@
-// Envies on the hub's bus (hub-apps docs/bus.md, ADR-015; SPEC §4) through the kit's client (bus/node.js), as the
+// Envies on the hub's bus (hub docs/bus.md, ADR-015; SPEC §4) through the kit's client (bus/node.js), as the
 // identity « envies »:
 //   - it publishes the reward pool, the retained state hub/envies/etat/recompenses, version 1,
 //     data { entries: [{ entryId, titre, liste, kind, duree? }], updatedAt }: the owner's open entries marked
@@ -52,7 +52,7 @@ export interface RewardsLink {
 }
 
 /**
- * Envies' broker password: its own HUB_BUS_PASSWORD_ENVIES (hub-apps kit 0.20.0, one password per app), else
+ * Envies' broker password: its own HUB_BUS_PASSWORD_ENVIES (hub kit 0.20.0, one password per app), else
  * HUB_BUS_PASSWORD, kept for a machine that has not set the app's own yet.
  */
 export function busPassword(env: Record<string, string | undefined>): string | undefined {

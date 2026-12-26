@@ -1,4 +1,4 @@
--- Envies' schema v1 (SPEC §2, ADR « Envies' data model and its reward pool on the hub's bus »): the users, their
+-- Envies' schema v1 (SPEC §2): the users, their
 -- lists (six kinds), the entries with their common columns and each kind's own fields as versioned JSON, the picks
 -- App Focus reports, and the outbox's applied events. The same file runs on SQLite (the kit's migrate) and D1.
 

@@ -1,4 +1,4 @@
-// The artifact face's seed (kit.json artifact, hub-apps ADR-059): the invented lists and entries `hub.ps1 artifact
+// The artifact face's seed (kit.json artifact, ADR-059): the invented lists and entries `hub.ps1 artifact
 // envies` posts to a throwaway server before recording the face's fixture. Each event must still be one the API
 // applies, and the reads the face records must answer, or the face would show less than the seed says.
 import { readFileSync } from "node:fs";

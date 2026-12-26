@@ -12,7 +12,7 @@ const FAKE_PASS = ["fake", "broker", "value"].join("-");
 const ENV = { HUB_BUS_URL: "mqtt://127.0.0.1:1883", HUB_BUS_PASSWORD: FAKE_PASS };
 const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 
-/** App Focus's message (hub-apps docs/bus.md envelope). */
+/** App Focus's message (hub docs/bus.md envelope). */
 const pickMsg = (data: Record<string, unknown>, version = 1) => ({ type: "recompense_choisie", source: "focus", ts: NOW.toISOString(), version, data });
 
 async function setup() {

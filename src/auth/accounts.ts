@@ -1,4 +1,4 @@
-// The accounts' rows: passkeys, sessions, pending challenges (Radar's, RoJLD/radar src/auth/accounts.ts). A session's
+// The accounts' rows: passkeys, sessions, pending challenges (Radar's, src/auth/accounts.ts). A session's
 // token is kept only as its SHA-256.
 import type { SqlDb } from "@hub/web-kit/store";
 

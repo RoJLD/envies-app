@@ -1,4 +1,4 @@
-// Sign-up and sign-in by passkey (WebAuthn), sessions in an HttpOnly cookie (Radar's, RoJLD/radar src/auth/passkeys.ts).
+// Sign-up and sign-in by passkey (WebAuthn), sessions in an HttpOnly cookie (Radar's, src/auth/passkeys.ts).
 //
 //   POST /auth/register/options {displayName}   a new account (or, signed in, another passkey for it)
 //   POST /auth/register/verify  {response, deviceLabel?}

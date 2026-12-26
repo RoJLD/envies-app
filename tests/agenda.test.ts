@@ -1,5 +1,5 @@
 // The calendar (SPEC §4.1, wi-envies-calendar): goals' dated steps, the external events other apps publish on the
-// hub's bus (hub/<app>/etat/agenda, version 1; Radar's side is radar wi-radar-calendar-events), and the page's agenda:
+// hub's bus (hub/<app>/etat/agenda, version 1; Radar's side is radar the backlog), and the page's agenda:
 // its lines (what, when, under what condition, for which reward and why), its sections and its filters. Today is
 // Tuesday 2026-12-08.
 import { describe, expect, it } from "vitest";

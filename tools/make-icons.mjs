@@ -1,4 +1,4 @@
-// Envies's icons, from the hub's app kit (PWA piece, hub-apps ADR-028): the app's initial in round dots on a rounded
+// Envies's icons, from the hub's app kit (PWA piece, ADR-028): the app's initial in round dots on a rounded
 // square of the manifest's theme_color, written with no dependency (each pixel 4x4 supersampled, then deflated by
 // zlib). It writes web/icons/icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png (web/manifest.webmanifest
 // lists them) and app.ico (a 256 px PNG in an ICO, the icon of the hub's shortcut, which the manifest key `icon` names, ADR-020).

@@ -1,5 +1,5 @@
-/* The hub kit's runtime adapter (kit 0.3.0, hub-apps ADR-014): a page's actions through whichever channels it
-   has, several live at once, each action taken by the first channel that offers it.
+/* The hub kit's runtime adapter (kit 0.3.0, ADR-014): a page asks for an action, and the first
+   of its channels that knows it does it. A page may have several at once.
 
    Channels, in order:
      desktop   the Claude desktop app, when the page runs there as an installed artifact (window.claude.use
@@ -26,7 +26,7 @@
      rt.state()                    // [{ id, label, state: 'on' | 'ask' | 'off', why }]
      rt.on(() => redraw())         // a channel came up or went down
 
-   The AI entry (kit 0.10.0, hub-apps ADR-027): rt.use('sample') resolves the Claude artifact runtime's own sample,
+   The AI entry (kit 0.10.0, ADR-027): rt.use('sample') resolves the Claude artifact runtime's own sample,
    whatever runs the page, or null when no channel offers it (hide the feature, or fall back to typing):
      const sample = await rt.use('sample');   // null: hide; sample.via says which channel answers
      const { text, truncated } = await sample('Summarize: ...', { modelTier: 'quick', onText, signal });

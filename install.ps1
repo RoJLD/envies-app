@@ -57,7 +57,7 @@ $steps = @(
     @{ name = 'node'; what = 'Node.js 24 or later, on the PATH'
        done = { if (-not (Get-Command node -ErrorAction SilentlyContinue)) { $false } else { [int]((& node --version).TrimStart('v').Split('.')[0]) -ge 24 } }
        run = { throw 'install Node.js 24 or later (https://nodejs.org), then run this again' } },
-    @{ name = 'pnpm'; what = 'pnpm on the PATH (the hub''s install.ps1 installs it machine-wide, hub-apps ADR-002)'
+    @{ name = 'pnpm'; what = 'pnpm on the PATH (the hub''s install.ps1 installs it machine-wide, ADR-002)'
        done = { [bool](Get-Command pnpm -ErrorAction SilentlyContinue) }
        run = { throw 'run the hub''s install.ps1 -Apply (machines\<HOST>.json tools.pnpm.version), then run this again' } },
     @{ name = 'web-kit'; what = 'the kit''s shared web code in vendor\hub-web-kit (@hub/web-kit), committed with the app'
@@ -71,13 +71,13 @@ $steps = @(
                    if ($LASTEXITCODE) { throw "pnpm install failed ($LASTEXITCODE)" }
                    Set-Content -LiteralPath $stamp -Value (Get-FileHash -LiteralPath $lock -Algorithm SHA256).Hash -Encoding ascii
                } finally { Pop-Location } } },
-    # The hub's launch runs the bundle (node dist\server.js, hub-apps ADR-029) and rebuilds it itself when a source
+    # The hub's launch runs the bundle (node dist\server.js, ADR-029) and rebuilds it itself when a source
     # is newer; this step builds it once the dependencies are in, so the first launch has nothing to build.
     @{ name = 'build'; what = 'the server bundle dist\server.js (pnpm build: esbuild, so node starts plain JavaScript); again when a source is newer'
        done = { Test-BundleFresh }
        run = { Push-Location $root
                try { & pnpm build; if ($LASTEXITCODE) { throw "pnpm build failed ($LASTEXITCODE)" } } finally { Pop-Location } } },
-    # The PWA's icons (hub-apps ADR-028): drawn once from the manifest; an app's own drawing is never redrawn here.
+    # The PWA's icons (ADR-028): drawn once from the manifest; an app's own drawing is never redrawn here.
     @{ name = 'icons'; what = 'the PWA icons in web\icons (node tools\make-icons.mjs: the initial on the manifest''s theme_color, app.ico for the hub''s shortcut)'
        done = { Test-Path -LiteralPath (Join-Path $root 'web\icons\icon-512.png') }
        run = { & node (Join-Path $root 'tools\make-icons.mjs'); if ($LASTEXITCODE) { throw "make-icons failed ($LASTEXITCODE)" } } }

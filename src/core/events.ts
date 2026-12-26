@@ -1,4 +1,4 @@
-// The offline outbox's events (SPEC §3, POST /api/events; the kit's /kit/outbox.js, hub-apps ADR-028): what the page
+// The offline outbox's events (SPEC §3, POST /api/events; the kit's /kit/outbox.js, ADR-028): what the page
 // did without a network, each event one write of the API, with its client id. Applied once per id by the server.
 import type { Store } from "../store/store.ts";
 import { Conflict } from "../store/store.ts";
